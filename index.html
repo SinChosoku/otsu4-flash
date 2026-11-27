@@ -360,11 +360,11 @@
         <button class="subject-tab" data-tab="butsuri">物理・化学</button>
       </div>
 
-      <!-- タブ: 性質 (ヒーロー内) -->
-      <div id="hero-content-seishitsu" class="hero-tab-content">
+      <!-- 選択中科目の習熟度エリア (問題0件の科目では非表示) -->
+      <div id="hero-stats-wrap" class="hero-tab-content">
         <div class="hero-stats">
           <div class="stat-header">
-            <span>全体の習熟度</span>
+            <span id="stat-subject-label">全体の習熟度</span>
             <span id="overall-pct">0% 完了</span>
           </div>
           <div class="stacked-bar">
@@ -388,17 +388,13 @@
           <div id="sync-info" style="font-size:10px; color:rgba(255,255,255,0.6); text-align:right; margin-top:8px;"></div>
         </div>
       </div>
-
-      <!-- タブ: 法令・物理 (ヒーロー内カラ) -->
-      <div id="hero-content-hourei" class="hero-tab-content hidden"></div>
-      <div id="hero-content-butsuri" class="hero-tab-content hidden"></div>
     </div>
 
     <!-- メインコンテンツ -->
     <div class="home-content">
       
-      <!-- タブ: 性質 (メイン内) -->
-      <div id="main-content-seishitsu" class="main-tab-content">
+      <!-- 選択中科目の学習UI (問題1件以上で表示) -->
+      <div id="main-study-area" class="main-tab-content">
         
         <!-- β版公開中・アンケートの特化エリア (コンパクト＆アコーディオン) -->
         <div class="beta-notice">
@@ -460,21 +456,12 @@
         </div>
       </div>
 
-      <!-- タブ: 法令 (準備中) -->
-      <div id="main-content-hourei" class="main-tab-content hidden">
+      <!-- 選択中科目の準備中表示 (問題0件の科目で自動表示) -->
+      <div id="main-coming-soon" class="main-tab-content hidden">
         <div class="coming-soon-box">
-          <div class="coming-soon-icon">🛠️</div>
+          <div class="coming-soon-icon" id="coming-soon-icon">🛠️</div>
           <div class="coming-soon-title">現在、問題データを準備中です</div>
-          <div class="coming-soon-desc">法令科目の問題は、今後のアップデートで追加される予定です。公開まで今しばらくお待ちください！</div>
-        </div>
-      </div>
-
-      <!-- タブ: 物理 (準備中) -->
-      <div id="main-content-butsuri" class="main-tab-content hidden">
-        <div class="coming-soon-box">
-          <div class="coming-soon-icon">🧪</div>
-          <div class="coming-soon-title">現在、問題データを準備中です</div>
-          <div class="coming-soon-desc">物理と化学科目の問題は、今後のアップデートで追加される予定です。公開まで今しばらくお待ちください！</div>
+          <div class="coming-soon-desc" id="coming-soon-desc">この科目の問題は、今後のアップデートで追加される予定です。公開まで今しばらくお待ちください！</div>
         </div>
       </div>
 
@@ -631,6 +618,40 @@ let reportingSet = new Set();
 let session = null;
 let soundEnabled = true, audioCtx = null;
 let previousViewName = "home"; // 検索モーダル復帰用
+let lastFocusedElement = null; // 検索モーダル復帰先フォーカス要素
+
+const SUBJECT_CONFIG = {
+  seishitsu: {
+    key: "property",
+    label: "性質・消火",
+    emptyIcon: "🔥",
+    emptyDesc: "性質・消火科目の問題は、現在準備中です。公開まで今しばらくお待ちください！"
+  },
+  hourei: {
+    key: "law",
+    label: "法 令",
+    emptyIcon: "🛠️",
+    emptyDesc: "法令科目の問題は、今後のアップデートで追加される予定です。公開まで今しばらくお待ちください！"
+  },
+  butsuri: {
+    key: "physics",
+    label: "物理・化学",
+    emptyIcon: "🧪",
+    emptyDesc: "物理と化学科目の問題は、今後のアップデートで追加される予定です。公開まで今しばらくお待ちください！"
+  }
+};
+let currentTab = "seishitsu";
+
+function getCurrentSubjectQuestions() {
+  const cfg = SUBJECT_CONFIG[currentTab] || SUBJECT_CONFIG.seishitsu;
+  return ALL_QUESTIONS.filter(q => {
+    const subj = (q.subject || "").trim().toLowerCase();
+    if (cfg.key === "property") {
+      return subj === "property" || subj === "";
+    }
+    return subj === cfg.key;
+  });
+}
 
 // ==========================================
 // 2. データ検証と永続化
@@ -1078,13 +1099,34 @@ function shuffle(arr) {
 // 6. UIレンダリング (ホーム)
 // ==========================================
 function renderHome() {
-  const total = ALL_QUESTIONS.length;
-  const totalBadge = document.getElementById("total-badge");
-  if (totalBadge) totalBadge.textContent = `全${total}問`;
-  
+  const cfg = SUBJECT_CONFIG[currentTab] || SUBJECT_CONFIG.seishitsu;
+  const subjectQuestions = getCurrentSubjectQuestions();
+  const total = subjectQuestions.length;
+
+  const heroStatsWrap = document.getElementById("hero-stats-wrap");
+  const mainStudyArea = document.getElementById("main-study-area");
+  const mainComingSoon = document.getElementById("main-coming-soon");
+
+  if (total === 0) {
+    if (heroStatsWrap) heroStatsWrap.classList.add("hidden");
+    if (mainStudyArea) mainStudyArea.classList.add("hidden");
+    if (mainComingSoon) mainComingSoon.classList.remove("hidden");
+    const csIcon = document.getElementById("coming-soon-icon");
+    const csDesc = document.getElementById("coming-soon-desc");
+    if (csIcon) csIcon.textContent = cfg.emptyIcon;
+    if (csDesc) csDesc.textContent = cfg.emptyDesc;
+    return;
+  }
+
+  if (heroStatsWrap) heroStatsWrap.classList.remove("hidden");
+  if (mainStudyArea) mainStudyArea.classList.remove("hidden");
+  if (mainComingSoon) mainComingSoon.classList.add("hidden");
+
+  const statLabel = document.getElementById("stat-subject-label");
+  if (statLabel) statLabel.textContent = `${cfg.label}の習熟度`;
+
   let perfect = 0, learning = 0, unseen = 0;
-  
-  ALL_QUESTIONS.forEach(q => {
+  subjectQuestions.forEach(q => {
     const st = getStatus(q.id);
     if (st === "perfect") perfect++;
     else if (st === "learning") learning++;
@@ -1108,7 +1150,7 @@ function renderHome() {
   document.getElementById("quick-count").textContent = `${qLen}問`;
   document.getElementById("normal-count").textContent = `${total}問`;
   
-  const weakList = ALL_QUESTIONS.filter(q => getStatus(q.id) !== "perfect");
+  const weakList = subjectQuestions.filter(q => getStatus(q.id) !== "perfect");
   document.getElementById("weak-count").textContent = `${weakList.length}問`;
 
   document.getElementById("start-normal").disabled = total === 0;
@@ -1146,14 +1188,12 @@ function showView(name) {
 // タブ切り替えロジック
 document.querySelectorAll('.subject-tab').forEach(btn => {
   btn.addEventListener('click', (e) => {
-    document.querySelectorAll('.subject-tab').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.hero-tab-content').forEach(c => c.classList.add('hidden'));
-    document.querySelectorAll('.main-tab-content').forEach(c => c.classList.add('hidden'));
-    
     const target = e.currentTarget.getAttribute('data-tab');
+    if (!SUBJECT_CONFIG[target]) return;
+    currentTab = target;
+    document.querySelectorAll('.subject-tab').forEach(b => b.classList.remove('active'));
     e.currentTarget.classList.add('active');
-    document.getElementById(`hero-content-${target}`).classList.remove('hidden');
-    document.getElementById(`main-content-${target}`).classList.remove('hidden');
+    renderHome();
   });
 });
 
@@ -1177,7 +1217,7 @@ function startQuiz(modeName, questionList, loopUntilMastered, modeKey) {
     modeName, loopUntilMastered, initialTotal: uniqueCount,
     modeKey: modeKey || 'retry',
     queue: questionList.map(q => ({ ...q, isRevenge: false })),
-    completedCount: 0, firstTryCorrect: 0, seenThisSession: new Set(),
+    firstTryCorrect: 0, seenThisSession: new Set(),
     missedThisSession: new Map(), startTime: Date.now(),
     awaitingNext: false, current: null, autoNextTimer: null
   };
@@ -1281,8 +1321,6 @@ function submitAnswer(userChoice) {
 
   if (session.loopUntilMastered) {
     if (getStatus(cur.id) !== "perfect") session.queue.push({ ...cur, isRevenge: true });
-  } else {
-    session.completedCount++;
   }
 
   const ox = document.getElementById("ox-controls");
@@ -1380,13 +1418,29 @@ function quitQuiz() {
 const flashCard = document.getElementById("flash-card");
 let startX = 0, currentX = 0, isDragging = false;
 
+function resetCardPosition() {
+  if (flashCard) flashCard.style.transform = "";
+}
+
+function safeReleasePointerCapture(e) {
+  if (e && typeof e.pointerId === 'number' && typeof flashCard.hasPointerCapture === 'function') {
+    try {
+      if (flashCard.hasPointerCapture(e.pointerId)) {
+        flashCard.releasePointerCapture(e.pointerId);
+      }
+    } catch (err) {}
+  }
+}
+
 function onDragStart(e) {
   if (!session || !session.current) return;
   isDragging = true; 
   startX = e.clientX; 
   currentX = 0; 
   flashCard.classList.add("dragging");
-  if(e.pointerId) flashCard.setPointerCapture(e.pointerId);
+  if (typeof e.pointerId === 'number' && typeof flashCard.setPointerCapture === 'function') {
+    try { flashCard.setPointerCapture(e.pointerId); } catch (err) {}
+  }
 }
 function onDragMove(e) {
   if (!isDragging) return;
@@ -1397,11 +1451,12 @@ function onDragEnd(e) {
   if (!isDragging || !session || !session.current) {
     isDragging = false;
     resetCardPosition();
+    safeReleasePointerCapture(e);
     return;
   }
   isDragging = false; 
   flashCard.classList.remove("dragging");
-  if(e && e.pointerId) flashCard.releasePointerCapture(e.pointerId);
+  safeReleasePointerCapture(e);
   
   if (!session.awaitingNext) {
     if (currentX > 85) submitAnswer(true);
@@ -1417,7 +1472,7 @@ function onDragCancel(e) {
   isDragging = false; 
   flashCard.classList.remove("dragging");
   resetCardPosition();
-  if(e && e.pointerId) flashCard.releasePointerCapture(e.pointerId);
+  safeReleasePointerCapture(e);
 }
 
 // タッチ・マウス操作の競合をPointer Eventsで根本解決
@@ -1466,11 +1521,11 @@ document.addEventListener("keydown", e => {
   }
 });
 
-// モード選択ボタンのイベント発火
-document.getElementById("start-normal").onclick = () => startQuiz("全問出題 (通常)", ALL_QUESTIONS, false, "normal");
-document.getElementById("start-quick10").onclick = () => startQuiz("サクッとテスト", shuffle(ALL_QUESTIONS).slice(0, 10), false, "quick10");
-document.getElementById("start-endless").onclick = () => startQuiz("エンドレス特訓", shuffle(ALL_QUESTIONS), true, "endless");
-document.getElementById("start-weak").onclick = () => startQuiz("うろ覚え特訓", shuffle(ALL_QUESTIONS.filter(q => getStatus(q.id) !== "perfect")), true, "weakness");
+// モード選択ボタンのイベント発火（選択中科目のみ出題）
+document.getElementById("start-normal").onclick = () => startQuiz("全問出題 (通常)", getCurrentSubjectQuestions(), false, "normal");
+document.getElementById("start-quick10").onclick = () => startQuiz("サクッとテスト", shuffle(getCurrentSubjectQuestions()).slice(0, 10), false, "quick10");
+document.getElementById("start-endless").onclick = () => startQuiz("エンドレス特訓", shuffle(getCurrentSubjectQuestions()), true, "endless");
+document.getElementById("start-weak").onclick = () => startQuiz("うろ覚え特訓", shuffle(getCurrentSubjectQuestions().filter(q => getStatus(q.id) !== "perfect")), true, "weakness");
 
 // 効果音設定の永続化保存
 document.getElementById("btn-sound").onclick = (e) => {
@@ -1480,7 +1535,14 @@ document.getElementById("btn-sound").onclick = (e) => {
 };
 
 document.getElementById("btn-reset").onclick = () => {
-  if (confirm("学習履歴をリセットしますか？")) { progress = Object.create(null); saveProgress(); renderHome(); }
+  const cfg = SUBJECT_CONFIG[currentTab] || SUBJECT_CONFIG.seishitsu;
+  if (confirm(`「${cfg.label}」の学習履歴をリセットしますか？\n（他の科目の履歴はそのまま残ります）`)) {
+    const subjectIds = new Set(getCurrentSubjectQuestions().map(q => q.id));
+    subjectIds.forEach(id => { delete progress[id]; });
+    saveProgress();
+    renderHome();
+    showToast(`${cfg.label}の学習履歴をリセットしました`);
+  }
 };
 
 document.querySelectorAll(".btn-report-q").forEach(btn => {
@@ -1506,11 +1568,13 @@ if (btnSurveyMain) {
 // ==========================================
 function renderBrowser(kw = "") {
   const listEl = document.getElementById("browser-list");
+  const cfg = SUBJECT_CONFIG[currentTab] || SUBJECT_CONFIG.seishitsu;
+  const subjectQuestions = getCurrentSubjectQuestions();
   kw = kw.trim().toLowerCase();
-  const filtered = ALL_QUESTIONS.filter(q =>
+  const filtered = subjectQuestions.filter(q =>
     !kw || q.statement.toLowerCase().includes(kw) || q.explanation.toLowerCase().includes(kw) || String(q.num).includes(kw)
   );
-  document.getElementById("browser-title").textContent = `📚 全問題一覧 (${filtered.length}件)`;
+  document.getElementById("browser-title").textContent = `📚 ${cfg.label} 一覧 (${filtered.length}件)`;
   
   if (filtered.length === 0) {
     listEl.innerHTML = `<div style="text-align:center; color:var(--c-text-sub); padding:20px; font-weight:700;">見つかりませんでした</div>`;
