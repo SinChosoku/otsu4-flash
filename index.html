@@ -254,7 +254,9 @@
   .book-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .book-meta { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 140px; }
   .book-price { font-size: 13px; font-weight: 900; color: var(--c-text-main); }
-  .book-desc { font-size: 11px; font-weight: 700; color: var(--c-text-sub); line-height: 1.4; }
+  .book-subhead { font-size: 12px; font-weight: 900; color: var(--c-text-main); line-height: 1.45; margin: 0; }
+  .book-desc { font-size: 11.5px; font-weight: 600; color: var(--c-text-sub); line-height: 1.6; margin: 0; }
+  .card-body-text { font-size: 11.5px; font-weight: 600; color: var(--c-text-sub); line-height: 1.6; text-align: left; margin: 2px 0 4px 0; }
   .book-link-btn {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 900;
@@ -678,24 +680,27 @@
     <div class="books-list">
       <article class="book-card">
         <h3 class="book-title">乙種4類 危険物取扱者試験 令和9年 前期版（公論出版）</h3>
+        <p class="book-subhead">過去問574問。この量が載っているのは、この1冊だけ</p>
+        <p class="book-desc">乙4は過去問の使い回しが多い試験。予想問題ではなく、過去10年に実際に出題された問題を集めた過去問題集です。アプリで覚えたら、この「赤本」で総仕上げ。</p>
         <div class="book-bottom">
           <div class="book-meta">
             <span class="book-price">¥1,870</span>
-            <span class="book-desc">過去10年574問。演習量で選ぶならこれ</span>
           </div>
-          <a href="https://link.amazon/B02vCCFD2" id="link-book-1" class="book-link-btn primary" target="_blank" rel="noopener noreferrer">Amazonで見る &rarr;</a>
+          <a href="https://link.amazon/B06mY336p" id="link-book-1" class="book-link-btn primary" target="_blank" rel="noopener noreferrer">Amazonで見る &rarr;</a>
         </div>
       </article>
     </div>
 
     <article class="note-card">
-      <h3 class="note-title">動画の内容を文字で読みたい方へ</h3>
+      <h3 class="note-title">動画の解説を、自分のペースで読み返せる</h3>
+      <p class="card-body-text">チャンネルの講義を文章で読める記事です。動画を一時停止する手間なく、苦手な箇所だけをじっくり復習できます。音を出せない場所でも読めます。</p>
       <p class="note-price">1記事 ¥300 ／ マガジン読み放題 ¥1,480</p>
       <a href="https://note.com/kikenbutsu" id="link-note" class="note-link-btn" target="_blank" rel="noopener noreferrer">noteで見る &rarr;</a>
     </article>
 
     <article class="note-card" style="border-top-color: var(--c-navy);">
-      <h3 class="note-title">動画で解説を見たい方へ</h3>
+      <h3 class="note-title">講義も聞き流しも。登録者6万人の乙4専門チャンネル</h3>
+      <p class="card-body-text">分野別のじっくり講義、10日で合格を目指すシリーズ、45分の聞き流し動画まで。学習段階と時間に合わせて選べます。</p>
       <p class="note-price">シン・超速！危険物ちゃんねる（YouTube）</p>
       <a href="https://www.youtube.com/@chosoku" id="link-youtube" class="note-link-btn" style="background: var(--c-blue);" target="_blank" rel="noopener noreferrer">YouTubeで見る &rarr;</a>
     </article>
@@ -755,7 +760,7 @@ const STORAGE_REPORTED = "otsu4_reported";
 
 // おすすめ書籍・教材リンク
 const RECOMMENDED_LINKS = {
-  book1:   "https://link.amazon/B02vCCFD2", // 乙種4類 危険物取扱者試験 令和9年 前期版（公論出版）
+  book1:   "https://link.amazon/B06mY336p", // 乙種4類 危険物取扱者試験 令和9年 前期版（公論出版）
   note:    "https://note.com/kikenbutsu",   // note（記事・マガジン）
   youtube: "https://www.youtube.com/@chosoku" // YouTube（シン・超速！危険物ちゃんねる）
 };
