@@ -213,6 +213,75 @@
     }
   }
 
+  /* おすすめ書籍・教材 導線ボタン（トップ画面） */
+  .books-entry-btn {
+    width: 100%; background: var(--c-card); border: 2px solid var(--c-navy); border-radius: 16px;
+    padding: 14px 16px; margin-top: 12px; cursor: pointer; outline: none; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    box-shadow: var(--shadow-sm); transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s, background-color 0.2s;
+  }
+  @media (hover: hover) {
+    .books-entry-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); background: #f8faff; }
+  }
+  .books-entry-btn:active { transform: translateY(1px); box-shadow: var(--shadow-sm); }
+  .books-entry-title { font-size: 14.5px; font-weight: 900; color: var(--c-navy); letter-spacing: 0.3px; }
+  .books-entry-sub { font-size: 11px; font-weight: 700; color: var(--c-text-sub); }
+
+  /* ==========================================
+     おすすめ書籍・教材 紹介ページ
+     ========================================== */
+  #view-books { padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px; background: var(--c-bg); }
+  .books-top-bar { display: flex; align-items: center; gap: 10px; }
+  .books-page-title { font-size: 16px; font-weight: 900; color: var(--c-navy); margin: 0; }
+  .books-hero-banner {
+    background: #eef3ff; border-radius: 16px; padding: 14px 16px;
+    display: flex; justify-content: center; align-items: center;
+    border: 1px solid rgba(49, 89, 217, 0.12);
+  }
+  .books-hero-svg { width: 100%; max-width: 240px; height: auto; display: block; }
+  .books-intro {
+    background: var(--c-card); border-radius: 14px; padding: 14px 16px;
+    font-size: 12.5px; font-weight: 700; line-height: 1.65; color: var(--c-text-main);
+    box-shadow: var(--shadow-sm); border: 1px solid var(--c-border); margin: 0;
+  }
+  .books-list { display: flex; flex-direction: column; gap: 10px; }
+  .book-card {
+    background: var(--c-card); border: 1px solid var(--c-border); border-radius: 16px;
+    padding: 14px 16px; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .book-title { font-size: 13.5px; font-weight: 900; color: var(--c-navy); line-height: 1.45; margin: 0; }
+  .book-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .book-meta { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 140px; }
+  .book-price { font-size: 13px; font-weight: 900; color: var(--c-text-main); }
+  .book-desc { font-size: 11px; font-weight: 700; color: var(--c-text-sub); line-height: 1.4; }
+  .book-link-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    text-decoration: none; white-space: nowrap; transition: transform 0.1s, opacity 0.2s;
+    background: var(--c-blue); color: #fff; box-shadow: 0 3px 8px rgba(49, 89, 217, 0.22);
+  }
+  .book-link-btn.primary {
+    background: var(--c-yellow); color: var(--c-navy); box-shadow: 0 3px 8px rgba(255, 216, 61, 0.35);
+  }
+  .book-link-btn:active { transform: scale(0.97); }
+  .note-card {
+    background: var(--c-card); border: 1px solid var(--c-border); border-top: 4px solid var(--c-blue);
+    border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm);
+    text-align: center; display: flex; flex-direction: column; gap: 6px;
+  }
+  .note-title { font-size: 14px; font-weight: 900; color: var(--c-navy); margin: 0; }
+  .note-price { font-size: 12px; font-weight: 800; color: var(--c-text-sub); margin: 0 0 6px 0; }
+  .note-link-btn {
+    display: block; text-align: center; background: var(--c-navy); color: #fff;
+    font-size: 13px; font-weight: 900; text-decoration: none; padding: 12px; border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(16, 31, 101, 0.2); transition: transform 0.1s;
+  }
+  .note-link-btn:active { transform: scale(0.98); }
+  .associate-note {
+    font-size: 10px; color: var(--c-text-sub); text-align: center; line-height: 1.5; margin: 4px 0 0 0; opacity: 0.85;
+  }
+
   .btn-reset { font-size: 11px; font-weight: 700; background: none; border: none; color: var(--c-text-sub); text-decoration: underline; cursor: pointer; padding: 10px; margin-top: 8px; outline: none; }
 
   .coming-soon-box { background: var(--c-card); border-radius: 20px; padding: 40px 20px; text-align: center; box-shadow: var(--shadow-sm); border: 1px dashed #cbd5e1; animation: fadeIn 0.3s ease; }
@@ -451,6 +520,11 @@
           </button>
         </div>
         
+        <button class="books-entry-btn" id="btn-open-books" type="button">
+          <span class="books-entry-title">📚 おすすめ書籍・教材 &rarr;</span>
+          <span class="books-entry-sub">仕上げの問題集・テキストはこちら</span>
+        </button>
+
         <div style="text-align:center;">
           <button class="btn-reset" id="btn-reset">学習履歴をリセットする</button>
         </div>
@@ -553,6 +627,82 @@
     </div>
   </main>
 
+  <!-- おすすめ書籍・教材 紹介ページ -->
+  <main id="view-books" class="hidden" role="region" aria-label="おすすめ書籍・教材">
+    <div class="books-top-bar">
+      <button class="quit-btn" id="btn-books-back" type="button" aria-label="ホーム画面へ戻る">&larr; ホームへ戻る</button>
+      <h2 class="books-page-title">おすすめ書籍・教材</h2>
+    </div>
+
+    <!-- 見出しイラスト（スマホと問題集：超速ブランドカラー・キャラなし） -->
+    <div class="books-hero-banner" aria-hidden="true">
+      <svg class="books-hero-svg" viewBox="0 0 260 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- スマホ -->
+        <g transform="translate(26,12) rotate(-7 32 48)">
+          <rect x="0" y="0" width="60" height="94" rx="10" fill="#101F65"/>
+          <rect x="5" y="9" width="50" height="72" rx="5" fill="#FFFFFF"/>
+          <rect x="22" y="4" width="16" height="2.5" rx="1.25" fill="#3159D9"/>
+          <rect x="11" y="18" width="38" height="28" rx="5" fill="#FFD83D"/>
+          <circle cx="23" cy="32" r="6" stroke="#101F65" stroke-width="2.6" fill="none"/>
+          <path d="M35 27L43 37M43 27L35 37" stroke="#101F65" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="11" y="53" width="38" height="5" rx="2.5" fill="#CBD5E1"/>
+          <rect x="11" y="63" width="26" height="5" rx="2.5" fill="#3159D9" opacity="0.45"/>
+          <circle cx="30" cy="87" r="2.5" fill="#64748B"/>
+        </g>
+        <!-- 開いた問題集 -->
+        <g transform="translate(106,18) rotate(5 64 42)">
+          <path d="M8 10C26 5 46 7 62 15V83C46 75 26 73 8 78V10Z" fill="#FFFFFF" stroke="#101F65" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M116 10C98 5 78 7 62 15V83C78 75 98 73 116 78V10Z" fill="#FFFFFF" stroke="#101F65" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M4 15V83C22 78 44 80 62 87C80 80 102 78 120 83V15" stroke="#3159D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 左ページ行 -->
+          <line x1="18" y1="26" x2="50" y2="28" stroke="#101F65" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="18" y1="38" x2="48" y2="40" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="18" y1="50" x2="50" y2="52" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="18" y1="62" x2="42" y2="63" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- 右ページ行 -->
+          <line x1="74" y1="28" x2="104" y2="26" stroke="#101F65" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="74" y1="40" x2="102" y2="38" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="74" y1="52" x2="96" y2="51" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- ペン -->
+          <g transform="translate(88,28) rotate(22)">
+            <rect x="0" y="0" width="9" height="44" rx="3" fill="#3159D9" stroke="#101F65" stroke-width="2"/>
+            <rect x="0" y="8" width="9" height="6" fill="#FFD83D"/>
+            <path d="M0 43L4.5 53L9 43Z" fill="#101F65"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <p class="books-intro">このアプリは○×の反復練習用です。本番は5つの選択肢から選ぶ形式なので、仕上げは問題集で「選ぶ」練習をしておくと安心です。</p>
+
+    <div class="books-list">
+      <article class="book-card">
+        <h3 class="book-title">乙種4類 危険物取扱者試験 令和9年 前期版（公論出版）</h3>
+        <div class="book-bottom">
+          <div class="book-meta">
+            <span class="book-price">¥1,870</span>
+            <span class="book-desc">過去10年574問。演習量で選ぶならこれ</span>
+          </div>
+          <a href="https://link.amazon/B02vCCFD2" id="link-book-1" class="book-link-btn primary" target="_blank" rel="noopener noreferrer">Amazonで見る &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <article class="note-card">
+      <h3 class="note-title">動画の内容を文字で読みたい方へ</h3>
+      <p class="note-price">1記事 ¥300 ／ マガジン読み放題 ¥1,480</p>
+      <a href="https://note.com/kikenbutsu" id="link-note" class="note-link-btn" target="_blank" rel="noopener noreferrer">noteで見る &rarr;</a>
+    </article>
+
+    <article class="note-card" style="border-top-color: var(--c-navy);">
+      <h3 class="note-title">動画で解説を見たい方へ</h3>
+      <p class="note-price">シン・超速！危険物ちゃんねる（YouTube）</p>
+      <a href="https://www.youtube.com/@chosoku" id="link-youtube" class="note-link-btn" style="background: var(--c-blue);" target="_blank" rel="noopener noreferrer">YouTubeで見る &rarr;</a>
+    </article>
+
+    <p class="associate-note">※Amazonのアソシエイトとして、適格販売により収入を得ています。</p>
+  </main>
+
   <!-- フッター (プライバシーについて) -->
   <footer class="app-footer">
     <div class="privacy-notice">
@@ -602,6 +752,13 @@ const STORAGE_CACHE = "otsu4_q_cache";
 const STORAGE_CACHE_META = "otsu4_cache_meta";
 const STORAGE_PENDING_REPORTS = "otsu4_pending_reports";
 const STORAGE_REPORTED = "otsu4_reported";
+
+// おすすめ書籍・教材リンク
+const RECOMMENDED_LINKS = {
+  book1:   "https://link.amazon/B02vCCFD2", // 乙種4類 危険物取扱者試験 令和9年 前期版（公論出版）
+  note:    "https://note.com/kikenbutsu",   // note（記事・マガジン）
+  youtube: "https://www.youtube.com/@chosoku" // YouTube（シン・超速！危険物ちゃんねる）
+};
 
 // プロトタイプ汚染防止・継承プロパティ衝突回避
 let progress = Object.create(null);
@@ -838,7 +995,7 @@ async function initApp() {
   renderHome();
   
   // 初期画面表示
-  ["home", "quiz", "result"].forEach(v => {
+  ["home", "quiz", "result", "books"].forEach(v => {
     const el = document.getElementById(`view-${v}`);
     if (el) el.classList.toggle("hidden", v !== "home");
   });
@@ -1166,7 +1323,7 @@ function showView(name) {
   }
   
   let viewChanged = false;
-  ["home", "quiz", "result"].forEach(v => {
+  ["home", "quiz", "result", "books"].forEach(v => {
     const el = document.getElementById(`view-${v}`);
     if (el) {
       const wasHidden = el.classList.contains("hidden");
@@ -1697,6 +1854,44 @@ function closeBrowser() {
 document.getElementById("btn-browse").onclick = openBrowser;
 document.getElementById("btn-close-browser").onclick = closeBrowser;
 document.getElementById("browser-search").addEventListener("input", handleSearchInput);
+
+// おすすめ書籍・教材 画面遷移とリンク設定
+function setupRecommendedLinks() {
+  const linkMap = [
+    { id: "link-book-1",  key: "book1" },
+    { id: "link-note",    key: "note" },
+    { id: "link-youtube", key: "youtube" }
+  ];
+  linkMap.forEach(({ id, key }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const url = (RECOMMENDED_LINKS[key] || "").trim();
+    if (url && /^https?:\/\//i.test(url)) {
+      el.href = url;
+    } else {
+      el.href = "#";
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast("リンク先URLは現在準備中です");
+      });
+    }
+  });
+}
+
+const btnOpenBooks = document.getElementById("btn-open-books");
+if (btnOpenBooks) {
+  btnOpenBooks.addEventListener("click", () => {
+    showView("books");
+  });
+}
+const btnBooksBack = document.getElementById("btn-books-back");
+if (btnBooksBack) {
+  btnBooksBack.addEventListener("click", () => {
+    showView("home");
+    renderHome();
+  });
+}
+setupRecommendedLinks();
 
 window.addEventListener("DOMContentLoaded", initApp);
 </script>
