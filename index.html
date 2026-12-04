@@ -264,6 +264,8 @@
     padding: 14px 16px; box-shadow: var(--shadow-sm);
     display: flex; flex-direction: column; gap: 8px;
   }
+  .book-cover { display: block; width: 150px; max-width: 55%; height: auto; margin: 2px auto 4px; border-radius: 8px; box-shadow: 0 4px 14px rgba(16, 31, 101, 0.18); }
+  .card-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 6px; }
   .book-title { font-size: 13.5px; font-weight: 900; color: var(--c-navy); line-height: 1.45; margin: 0; }
   .book-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .book-meta { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 140px; }
@@ -742,6 +744,7 @@
 
     <div class="books-list">
       <article class="book-card">
+        <img class="book-cover" src="book-cover.jpg" alt="乙種4類 危険物取扱者試験 令和9年 前期版（公論出版）の表紙" loading="lazy">
         <h3 class="book-title">乙種4類 危険物取扱者試験 令和9年 前期版（公論出版）</h3>
         <p class="book-subhead">過去問574問。この量が載っているのは、この1冊だけ</p>
         <p class="book-desc">乙4は過去問の使い回しが多い試験。予想問題ではなく、過去10年に実際に出題された問題を集めた過去問題集です。アプリで覚えたら、この「赤本」で総仕上げ。</p>
@@ -755,6 +758,7 @@
     </div>
 
     <article class="note-card">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/B2DX6RH4zEI/hqdefault.jpg" alt="10日で合格シリーズのサムネイル" loading="lazy">
       <h3 class="note-title">動画の解説を、自分のペースで読み返せる</h3>
       <p class="card-body-text">チャンネルの講義を文章で読める記事です。動画を一時停止する手間なく、苦手な箇所だけをじっくり復習できます。音を出せない場所でも読めます。</p>
       <p class="note-price">1記事 ¥300 ／ マガジン読み放題 ¥1,480</p>
@@ -762,6 +766,7 @@
     </article>
 
     <article class="note-card" style="border-top-color: var(--c-navy);">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/wnhdwWw-r_g/hqdefault.jpg" alt="45分で全部解説のサムネイル" loading="lazy">
       <h3 class="note-title">講義も聞き流しも。登録者6万人の乙4専門チャンネル</h3>
       <p class="card-body-text">分野別のじっくり講義、10日で合格を目指すシリーズ、45分の聞き流し動画まで。学習段階と時間に合わせて選べます。</p>
       <p class="note-price">シン・超速！危険物ちゃんねる（YouTube）</p>
