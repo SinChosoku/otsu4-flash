@@ -1,0 +1,341 @@
+{
+  "home": {
+    "playlistId": "PLIEiwYWFx_I52qejYRJy0w7q2RlscEo_l",
+    "videoId": "PLIEiwYWFx_I52qejYRJy0w7q2RlscEo_l",
+    "startSec": 0,
+    "label": "講義動画で学ぶ（45分で全部解説）",
+    "topic": "playlist_45min"
+  },
+  "subjects": {
+    "law": {
+      "videoId": "26zuwGpvRgM",
+      "startSec": 0,
+      "label": "法令完全版（最新版）"
+    },
+    "physics": {
+      "videoId": "xPLwes0BrHw",
+      "startSec": 0,
+      "label": "物理・化学完全版（最新版）"
+    },
+    "property": {
+      "videoId": "YRnaxaX46pY",
+      "startSec": 0,
+      "label": "性質20分"
+    },
+    "all": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 0,
+      "label": "新版45分（全分野の総復習）"
+    },
+    "calculation": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "計算問題対策（未公開）"
+    },
+    "practice_93": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "聞き流し演習 93問（未公開）"
+    },
+    "practice_105": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "聞き流し演習 105問（未公開）"
+    }
+  },
+  "practiceBySubject": {
+    "law": "practice_93",
+    "physics": "practice_105",
+    "property": ""
+  },
+  "themes": {
+    "消防法上の危険物と分類": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 34,
+      "label": "消防法上の危険物と分類"
+    },
+    "指定数量": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 64,
+      "label": "指定数量"
+    },
+    "危険物施設の区分": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 95,
+      "label": "危険物施設の区分"
+    },
+    "製造所等の設置・変更許可と完成検査": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 122,
+      "label": "製造所等の設置・変更許可と完成検査"
+    },
+    "危険物施設の位置・構造・設備の基準": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 182,
+      "label": "危険物施設の位置・構造・設備の基準"
+    },
+    "危険物施設の維持管理と定期点検": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 228,
+      "label": "危険物施設の維持管理と定期点検"
+    },
+    "貯蔵・取扱いの技術上の基準": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 245,
+      "label": "貯蔵・取扱いの技術上の基準"
+    },
+    "危険物施設の保安監督と予防規程": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 317,
+      "label": "危険物施設の保安監督と予防規程"
+    },
+    "危険物取扱者の種類と資格": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 383,
+      "label": "危険物取扱者の種類と資格"
+    },
+    "危険物の分類と性状": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 421,
+      "label": "危険物の分類と性状"
+    },
+    "危険物の貯蔵方法と取扱い上の注意": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 464,
+      "label": "危険物の貯蔵方法と取扱い上の注意"
+    },
+    "危険物の消火方法": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 508,
+      "label": "危険物の消火方法"
+    },
+    "危険物の漏洩・流出時の対応": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 537,
+      "label": "危険物の漏洩・流出時の対応"
+    },
+    "危険物の移送と運搬": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 563,
+      "label": "危険物の移送と運搬"
+    },
+    "第1類・第2類・第3類危険物": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 605,
+      "label": "第1類・第2類・第3類危険物"
+    },
+    "第4類危険物：引火性液体（総論）": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 682,
+      "label": "第4類危険物：引火性液体（総論）"
+    },
+    "第4類：特殊引火物": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 702,
+      "label": "第4類：特殊引火物"
+    },
+    "第4類：第1石油類": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 727,
+      "label": "第4類：第1石油類"
+    },
+    "第4類：アルコール類": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 751,
+      "label": "第4類：アルコール類"
+    },
+    "第4類：第2石油類": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 775,
+      "label": "第4類：第2石油類"
+    },
+    "第4類：第3石油類": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 801,
+      "label": "第4類：第3石油類"
+    },
+    "第4類：第4石油類": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 824,
+      "label": "第4類：第4石油類"
+    },
+    "第4類：動植物油類": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 844,
+      "label": "第4類：動植物油類"
+    },
+    "第5類・第6類危険物": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 873,
+      "label": "第5類・第6類危険物"
+    },
+    "危険物の性質総まとめ": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1077,
+      "label": "危険物の性質総まとめ"
+    },
+    "物質の三態": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1102,
+      "label": "物質の三態"
+    },
+    "燃焼の三要素と消火の方法": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1210,
+      "label": "燃焼の三要素と消火の方法"
+    },
+    "静電気とその防止対策": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1257,
+      "label": "静電気とその防止対策"
+    },
+    "酸化と還元": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1322,
+      "label": "酸化と還元"
+    },
+    "酸・塩基と中和反応": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1344,
+      "label": "酸・塩基と中和反応"
+    },
+    "熱と温度の基礎知識": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1386,
+      "label": "熱と温度の基礎知識"
+    },
+    "気体の性質と法則": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1484,
+      "label": "気体の性質と法則"
+    },
+    "液体の性質と粘度": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1546,
+      "label": "液体の性質と粘度"
+    },
+    "固体の性質と結晶構造": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1595,
+      "label": "固体の性質と結晶構造"
+    },
+    "圧力とその単位": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1642,
+      "label": "圧力とその単位"
+    },
+    "密度と比重": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1717,
+      "label": "密度と比重"
+    },
+    "沸点と蒸気圧": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1770,
+      "label": "沸点と蒸気圧"
+    },
+    "引火点と発火点": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1834,
+      "label": "引火点と発火点"
+    },
+    "燃焼範囲と爆発限界": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1900,
+      "label": "燃焼範囲と爆発限界"
+    },
+    "危険物の表示と標識": {
+      "videoId": "wnhdwWw-r_g",
+      "startSec": 1962,
+      "label": "危険物の表示と標識"
+    },
+    "消火設備・警報設備・避難設備": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "消火設備・警報設備・避難設備（チャプター未設定）"
+    },
+    "物質の構成・純物質と混合物・化学式": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "物質の構成・純物質と混合物・化学式（チャプター未設定）"
+    },
+    "物理変化と化学変化": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "物理変化と化学変化（チャプター未設定）"
+    },
+    "溶液と濃度": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "溶液と濃度（チャプター未設定）"
+    },
+    "金属と腐食": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "金属と腐食（チャプター未設定）"
+    },
+    "有機化合物": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "有機化合物（チャプター未設定）"
+    },
+    "計算問題": {
+      "videoId": "",
+      "startSec": 0,
+      "label": "計算問題（未公開）"
+    }
+  },
+  "questionRanges": [
+    { "subject": "law", "from": 1, "to": 3, "theme": "消防法上の危険物と分類" },
+    { "subject": "law", "from": 4, "to": 10, "theme": "第1類・第2類・第3類危険物" },
+    { "subject": "law", "from": 11, "to": 11, "theme": "第4類危険物：引火性液体（総論）" },
+    { "subject": "law", "from": 12, "to": 14, "theme": "第5類・第6類危険物" },
+    { "subject": "law", "from": 15, "to": 21, "theme": "指定数量" },
+    { "subject": "law", "from": 22, "to": 29, "theme": "製造所等の設置・変更許可と完成検査" },
+    { "subject": "law", "from": 30, "to": 44, "theme": "危険物取扱者の種類と資格" },
+    { "subject": "law", "from": 45, "to": 67, "theme": "危険物施設の保安監督と予防規程" },
+    { "subject": "law", "from": 68, "to": 83, "theme": "危険物施設の維持管理と定期点検" },
+    { "subject": "law", "from": 84, "to": 98, "theme": "消火設備・警報設備・避難設備" },
+    { "subject": "law", "from": 99, "to": 114, "theme": "貯蔵・取扱いの技術上の基準" },
+    { "subject": "law", "from": 115, "to": 129, "theme": "危険物の移送と運搬" },
+    { "subject": "law", "from": 130, "to": 207, "theme": "危険物施設の位置・構造・設備の基準" },
+    { "subject": "law", "from": 208, "to": 224, "theme": "危険物の表示と標識" },
+    { "subject": "physics", "from": 1, "to": 17, "theme": "物質の三態" },
+    { "subject": "physics", "from": 18, "to": 21, "theme": "沸点と蒸気圧" },
+    { "subject": "physics", "from": 22, "to": 27, "theme": "密度と比重" },
+    { "subject": "physics", "from": 28, "to": 38, "theme": "熱と温度の基礎知識" },
+    { "subject": "physics", "from": 39, "to": 47, "theme": "静電気とその防止対策" },
+    { "subject": "physics", "from": 48, "to": 74, "theme": "物質の構成・純物質と混合物・化学式" },
+    { "subject": "physics", "from": 75, "to": 81, "theme": "酸化と還元" },
+    { "subject": "physics", "from": 82, "to": 95, "theme": "物理変化と化学変化" },
+    { "subject": "physics", "from": 96, "to": 102, "theme": "溶液と濃度" },
+    { "subject": "physics", "from": 103, "to": 112, "theme": "酸・塩基と中和反応" },
+    { "subject": "physics", "from": 113, "to": 128, "theme": "金属と腐食" },
+    { "subject": "physics", "from": 129, "to": 134, "theme": "有機化合物" },
+    { "subject": "physics", "from": 135, "to": 150, "theme": "燃焼の三要素と消火の方法" },
+    { "subject": "physics", "from": 161, "to": 165, "theme": "燃焼の三要素と消火の方法" }
+  ],
+  "keywordRules": {
+    "property": [
+      { "theme": "第4類：特殊引火物", "keywords": ["特殊引火物", "ジエチルエーテル", "二硫化炭素", "アセトアルデヒド", "酸化プロピレン"] },
+      { "theme": "第4類：第2石油類", "keywords": ["クロロベンゼン", "第2石油類", "第２石油類", "灯油", "軽油", "キシレン", "酢酸", "アクリル酸"] },
+      { "theme": "第4類：第1石油類", "keywords": ["第1石油類", "第一石油類", "ガソリン", "ベンゼン", "トルエン", "アセトン", "メチルエチルケトン"] },
+      { "theme": "第4類：アルコール類", "keywords": ["アルコール類", "メチルアルコール", "エチルアルコール", "イソプロピルアルコール", "メタノール"] },
+      { "theme": "第4類：第3石油類", "keywords": ["第3石油類", "重油", "クレオソート油", "アニリン", "グリセリン"] },
+      { "theme": "第4類：第4石油類", "keywords": ["第4石油類", "第４石油類", "潤滑油", "可塑剤", "ギヤー油", "シリンダー油"] },
+      { "theme": "第4類：動植物油類", "keywords": ["動植物油類", "乾性油", "ヨウ素価", "亜麻仁油", "オリーブ油"] },
+      { "theme": "危険物の消火方法", "keywords": ["耐アルコール泡", "消火"] },
+      { "theme": "第4類危険物：引火性液体（総論）", "keywords": ["引火性液体", "第4類危険物"] }
+    ]
+  },
+  "questionThemes": {
+    "p_104": "危険物の消火方法",
+    "p_137": "第4類：特殊引火物",
+    "pc_151": "引火点と発火点",
+    "pc_152": "燃焼範囲と爆発限界",
+    "pc_153": "引火点と発火点",
+    "pc_154": "引火点と発火点",
+    "pc_155": "燃焼範囲と爆発限界",
+    "pc_156": "燃焼範囲と爆発限界"
+  }
+}

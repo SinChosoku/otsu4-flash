@@ -227,6 +227,20 @@
   .books-entry-title { font-size: 14.5px; font-weight: 900; color: var(--c-navy); letter-spacing: 0.3px; }
   .books-entry-sub { font-size: 11px; font-weight: 700; color: var(--c-text-sub); }
 
+  /* 第1層: 常設の講義動画リンク（ホーム画面下部） */
+  .video-home-card {
+    width: 100%; background: var(--c-card); border: 2px solid var(--c-blue); border-radius: 16px;
+    padding: 14px 16px; text-decoration: none; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    box-shadow: var(--shadow-sm); transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s, background-color 0.2s;
+  }
+  @media (hover: hover) {
+    .video-home-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); background: #f5f8ff; }
+  }
+  .video-home-card:active { transform: translateY(1px); box-shadow: var(--shadow-sm); }
+  .video-home-title { font-size: 14.5px; font-weight: 900; color: var(--c-blue); letter-spacing: 0.3px; }
+  .video-home-sub { font-size: 11px; font-weight: 700; color: var(--c-text-sub); line-height: 1.4; }
+
   /* ==========================================
      おすすめ書籍・教材 紹介ページ
      ========================================== */
@@ -374,16 +388,47 @@
      結果画面
      ========================================== */
   #view-result { background: var(--c-navy); color: #fff; min-height: 100dvh; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-  .result-hero { text-align: center; padding: 40px 20px; background: transparent; border: none; box-shadow: none; }
+  .result-hero { text-align: center; padding: 32px 16px 20px; background: transparent; border: none; box-shadow: none; }
   .result-title { font-size: 24px; font-weight: 900; margin: 0 0 12px 0; color: #fff; }
   .result-score { font-size: 48px; font-weight: 900; color: var(--c-yellow); margin: 0 0 8px 0; line-height: 1; text-shadow: 0 4px 12px rgba(255,216,61,0.2); }
   .result-sub { font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 700; }
+
+  /* 第2層: 結果画面の「動画で復習する」ブロック */
+  .res-video-box {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,216,61,0.35);
+    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .res-video-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .res-video-badge {
+    font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+    background: var(--c-pink); color: #fff; letter-spacing: 0.3px;
+  }
+  .res-video-badge.next-step { background: var(--c-blue); color: #fff; }
+  .res-video-heading { font-size: 14px; font-weight: 900; color: var(--c-yellow); margin: 0; }
+  .res-video-desc { font-size: 12px; color: rgba(255,255,255,0.88); line-height: 1.55; font-weight: 600; margin: 0; }
+  .res-video-link {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--c-yellow); color: var(--c-navy); font-size: 13.5px; font-weight: 900;
+    padding: 13px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(255,216,61,0.25);
+    transition: transform 0.1s; line-height: 1.4;
+  }
+  .res-video-link:active { transform: scale(0.98); }
   
   .res-missed-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; flex: 1; }
   .res-missed-title { font-size: 14px; font-weight: 800; color: var(--c-yellow); margin: 0 0 12px 0; display: flex; justify-content: space-between; }
   .missed-list { display: flex; flex-direction: column; gap: 10px; max-height: 40vh; overflow-y: auto; padding-right: 4px; }
   .missed-item { background: #fff; border-radius: 12px; padding: 12px; font-size: 12px; color: var(--c-text-main); }
   .missed-q { font-weight: 900; color: var(--c-navy); margin-bottom: 6px; line-height: 1.4; }
+
+  /* 第3層: 間違えた問題ごとの動画チャプターリンク */
+  .missed-video-wrap { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--c-border); }
+  .missed-video-link {
+    display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; max-width: 100%;
+    font-size: 11.5px; font-weight: 800; color: var(--c-blue); text-decoration: none;
+    background: rgba(49,89,217,0.08); border: 1px solid rgba(49,89,217,0.18);
+    padding: 6px 10px; border-radius: 8px; line-height: 1.35; transition: background-color 0.15s;
+  }
+  .missed-video-link:active { background: rgba(49,89,217,0.16); }
   
   .res-btn-primary { background: var(--c-yellow); color: var(--c-navy); border: none; border-radius: 16px; padding: 16px; font-size: 15px; font-weight: 900; width: 100%; box-shadow: 0 8px 20px rgba(255,216,61,0.2); margin-bottom: 12px; cursor: pointer; outline: none; }
   .res-btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 16px; font-size: 15px; font-weight: 900; width: 100%; cursor: pointer; outline: none; }
@@ -541,6 +586,14 @@
         </div>
       </div>
 
+      <!-- 第1層: 常設の戻り口（講義動画で学ぶ） -->
+      <div id="home-video-entry" class="hidden">
+        <a href="#" id="link-home-video" class="video-home-card" target="_blank" rel="noopener noreferrer">
+          <span class="video-home-title" id="home-video-title">▶ 講義動画で学ぶ &rarr;</span>
+          <span class="video-home-sub" id="home-video-sub">再生リスト「45分で全部解説」をYouTubeで見る</span>
+        </a>
+      </div>
+
     </div>
   </main>
 
@@ -617,6 +670,16 @@
       <div class="result-score" id="res-score">80%</div>
       <div class="result-sub" id="res-detail">一発正解: 8 / 10問（タイム: 32秒）</div>
     </div>
+
+    <!-- 第2層: 結果画面の「動画で復習する」ブロック -->
+    <section class="res-video-box hidden" id="res-video-box" aria-label="動画で復習する">
+      <div class="res-video-header">
+        <span class="res-video-badge" id="res-video-badge">弱点の復習</span>
+        <h3 class="res-video-heading">動画で復習する</h3>
+      </div>
+      <p class="res-video-desc" id="res-video-desc"></p>
+      <a href="#" id="res-video-link" class="res-video-link" target="_blank" rel="noopener noreferrer">▶ YouTubeで動画を見る &rarr;</a>
+    </section>
     
     <div class="res-missed-box" id="res-missed-box">
       <div class="res-missed-title"><span>今回間違えた問題</span><span id="res-missed-count">0問</span></div>
@@ -752,6 +815,7 @@ function trackGA4(eventName, params) {
 // 1. 設定・状態管理
 // ==========================================
 const API_URL = "https://script.google.com/macros/s/AKfycbxFUlnY2ikGlmG6B9S2J65XYvPhH9bMRmKbTnjr0Mk4j4J4lalr8N5M8G878bUxIF6u/exec";
+const VIDEO_LINKS_URL = "./video-links.json";
 const STORAGE_PROGRESS = "otsu4_jigoku_progress_v6"; 
 const STORAGE_CACHE = "otsu4_q_cache";
 const STORAGE_CACHE_META = "otsu4_cache_meta";
@@ -764,6 +828,9 @@ const RECOMMENDED_LINKS = {
   note:    "https://note.com/kikenbutsu",   // note（記事・マガジン）
   youtube: "https://www.youtube.com/@chosoku" // YouTube（シン・超速！危険物ちゃんねる）
 };
+
+// 動画リンク対応表 (video-links.json から読み込み)
+let VIDEO_LINKS = null;
 
 // プロトタイプ汚染防止・継承プロパティ衝突回避
 let progress = Object.create(null);
@@ -816,6 +883,210 @@ function getCurrentSubjectQuestions() {
 }
 
 // ==========================================
+// 1.5. 動画戻り導線 (video-links.json 連携)
+// ==========================================
+async function loadVideoLinks() {
+  const controller = new AbortController();
+  const tid = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(VIDEO_LINKS_URL, { method: "GET", cache: "no-cache", signal: controller.signal });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json && typeof json === "object") {
+      VIDEO_LINKS = json;
+    }
+  } catch (e) {
+    // オフライン時やJSON未配置時は動画導線を非表示のまま通常動作を継続
+  } finally {
+    clearTimeout(tid);
+  }
+}
+
+function buildYouTubeUrl(entry) {
+  if (!entry || typeof entry !== "object") return "";
+  const playlistId = typeof entry.playlistId === "string" ? entry.playlistId.trim() : "";
+  if (playlistId) {
+    return `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`;
+  }
+  const videoId = typeof entry.videoId === "string" ? entry.videoId.trim() : "";
+  if (!videoId) return "";
+  let url = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+  const startSec = Number(entry.startSec);
+  if (Number.isFinite(startSec) && startSec > 0) {
+    url += `&t=${Math.floor(startSec)}`;
+  }
+  return url;
+}
+
+function formatTimeLabel(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+
+function trackVideoLinkClick(fromScreen, topic, videoId) {
+  trackGA4("click_video_link", {
+    from_screen: fromScreen,
+    topic: topic || "",
+    video_id: videoId || ""
+  });
+}
+
+// 第1層: ホーム画面下部の常設リンク
+function renderHomeVideoLink() {
+  const wrap = document.getElementById("home-video-entry");
+  const linkEl = document.getElementById("link-home-video");
+  const titleEl = document.getElementById("home-video-title");
+  const subEl = document.getElementById("home-video-sub");
+  if (!wrap || !linkEl) return;
+
+  const homeEntry = VIDEO_LINKS && VIDEO_LINKS.home;
+  const url = buildYouTubeUrl(homeEntry);
+  if (!url) {
+    wrap.classList.add("hidden");
+    return;
+  }
+
+  const videoId = (homeEntry.playlistId || homeEntry.videoId || "").trim();
+  const topic = (homeEntry.topic || "playlist_45min").trim();
+
+  linkEl.href = url;
+  if (titleEl) titleEl.textContent = "▶ 講義動画で学ぶ →";
+  if (subEl) subEl.textContent = homeEntry.label || "再生リスト「45分で全部解説」（YouTube）";
+  linkEl.onclick = () => trackVideoLinkClick("home", topic, videoId);
+  wrap.classList.remove("hidden");
+}
+
+// 第2層: 結果画面の「動画で復習する」ブロック
+function renderResultVideoRecommendation(rate, subjectKey) {
+  const box = document.getElementById("res-video-box");
+  const badge = document.getElementById("res-video-badge");
+  const desc = document.getElementById("res-video-desc");
+  const linkEl = document.getElementById("res-video-link");
+  if (!box || !badge || !desc || !linkEl) return;
+
+  if (!VIDEO_LINKS || !VIDEO_LINKS.subjects) {
+    box.classList.add("hidden");
+    return;
+  }
+
+  const subjects = VIDEO_LINKS.subjects;
+  const subjKey = (subjectKey || "property").trim().toLowerCase();
+  let chosenEntry = null;
+  let chosenTopic = "";
+  let isWeakness = rate < 70;
+
+  if (isWeakness) {
+    const subjEntry = subjects[subjKey];
+    if (subjEntry && typeof subjEntry.videoId === "string" && subjEntry.videoId.trim() !== "") {
+      chosenEntry = subjEntry;
+      chosenTopic = subjKey;
+    }
+  } else {
+    const practiceMap = VIDEO_LINKS.practiceBySubject || {};
+    const practiceKey = typeof practiceMap[subjKey] === "string" ? practiceMap[subjKey].trim() : "";
+    const practiceEntry = practiceKey ? subjects[practiceKey] : null;
+
+    if (practiceEntry && typeof practiceEntry.videoId === "string" && practiceEntry.videoId.trim() !== "") {
+      chosenEntry = practiceEntry;
+      chosenTopic = practiceKey;
+    } else if (subjects.all && typeof subjects.all.videoId === "string" && subjects.all.videoId.trim() !== "") {
+      chosenEntry = subjects.all;
+      chosenTopic = "all";
+    }
+  }
+
+  const url = buildYouTubeUrl(chosenEntry);
+  if (!url) {
+    box.classList.add("hidden");
+    return;
+  }
+
+  if (isWeakness) {
+    badge.textContent = "弱点の復習";
+    badge.classList.remove("next-step");
+    desc.textContent = "正答率70%未満の分野です。講義動画で要点を整理してから再挑戦しましょう。";
+    linkEl.textContent = `▶ ${chosenEntry.label} を見る →`;
+  } else {
+    badge.textContent = "次のステップ";
+    badge.classList.add("next-step");
+    desc.textContent = chosenTopic === "all"
+      ? "70%以上クリア！総復習動画で全体の知識をさらに固めましょう。"
+      : "70%以上クリア！次は聞き流し演習で定着させましょう。";
+    linkEl.textContent = `▶ ${chosenEntry.label} を見る →`;
+  }
+
+  linkEl.href = url;
+  const vid = (chosenEntry.videoId || "").trim();
+  linkEl.onclick = () => trackVideoLinkClick("result", chosenTopic, vid);
+  box.classList.remove("hidden");
+}
+
+// 第3層: 問題 → テーマキー解決 → 動画チャプター取得
+function resolveQuestionTheme(q) {
+  if (!q || !VIDEO_LINKS || !VIDEO_LINKS.themes) return "";
+  const themes = VIDEO_LINKS.themes;
+
+  // 1. APIデータにthemeフィールドがある場合は最優先
+  if (typeof q.theme === "string" && q.theme.trim() && Object.prototype.hasOwnProperty.call(themes, q.theme.trim())) {
+    return q.theme.trim();
+  }
+  // 2. categoryがテーマキーと直接一致する場合
+  if (typeof q.category === "string" && q.category.trim() && Object.prototype.hasOwnProperty.call(themes, q.category.trim())) {
+    return q.category.trim();
+  }
+  // 3. 問題IDごとの明示マッピング
+  if (VIDEO_LINKS.questionThemes && Object.prototype.hasOwnProperty.call(VIDEO_LINKS.questionThemes, q.id)) {
+    return VIDEO_LINKS.questionThemes[q.id] || "";
+  }
+  // 4. 分野×問題番号レンジによるマッピング
+  const subj = (q.subject || "").trim().toLowerCase() || "property";
+  if (Array.isArray(VIDEO_LINKS.questionRanges) && q.num > 0) {
+    for (const r of VIDEO_LINKS.questionRanges) {
+      if (r && r.subject === subj && q.num >= r.from && q.num <= r.to) {
+        return r.theme || "";
+      }
+    }
+  }
+  // 5. 問題文キーワードによる最前方一致マッピング（主に性質分野向け）
+  const rules = VIDEO_LINKS.keywordRules && VIDEO_LINKS.keywordRules[subj];
+  if (Array.isArray(rules) && typeof q.statement === "string") {
+    let bestPos = Infinity;
+    let bestLen = 0;
+    let bestTheme = "";
+    for (const rule of rules) {
+      if (!rule || !Array.isArray(rule.keywords)) continue;
+      for (const kw of rule.keywords) {
+        const idx = q.statement.indexOf(kw);
+        if (idx !== -1 && (idx < bestPos || (idx === bestPos && kw.length > bestLen))) {
+          bestPos = idx;
+          bestLen = kw.length;
+          bestTheme = rule.theme || "";
+        }
+      }
+    }
+    if (bestTheme) return bestTheme;
+  }
+  return "";
+}
+
+function getThemeVideoEntry(q) {
+  if (!VIDEO_LINKS || !VIDEO_LINKS.themes) return null;
+  const themeKey = resolveQuestionTheme(q);
+  if (!themeKey || !Object.prototype.hasOwnProperty.call(VIDEO_LINKS.themes, themeKey)) return null;
+  const entry = VIDEO_LINKS.themes[themeKey];
+  const url = buildYouTubeUrl(entry);
+  if (!url) return null;
+  return {
+    themeKey,
+    entry,
+    url,
+    videoId: (entry.videoId || "").trim()
+  };
+}
+
+// ==========================================
 // 2. データ検証と永続化
 // ==========================================
 // 必須チェック（トリムして空文字にならないか）
@@ -853,6 +1124,7 @@ function validateQuestionList(list) {
       id: normalizedId,
       num: (Number.isInteger(q.num) && q.num > 0) ? q.num : 0,
       category: typeof q.category === 'string' ? q.category.trim() : "",
+      theme: typeof q.theme === 'string' ? q.theme.trim() : "",
       subject: typeof q.subject === 'string' ? q.subject.trim() : "",
       statement: q.statement.trim(),
       answer: q.answer,
@@ -937,6 +1209,7 @@ window.addEventListener('storage', (e) => {
 // ==========================================
 async function initApp() {
   loadLocalData();
+  const videoLinksPromise = loadVideoLinks();
   const loadingText = document.getElementById("loading-text");
   const loadingOverlay = document.getElementById("loading-overlay");
   
@@ -995,9 +1268,11 @@ async function initApp() {
     }
   }
 
+  await videoLinksPromise;
   processPendingReports();
   loadingOverlay.classList.add("hidden");
   renderHome();
+  renderHomeVideoLink();
   
   // 初期画面表示
   ["home", "quiz", "result", "books"].forEach(v => {
@@ -1369,15 +1644,17 @@ function clearQuizTimer() {
   }
 }
 
-function startQuiz(modeName, questionList, loopUntilMastered, modeKey) {
+function startQuiz(modeName, questionList, loopUntilMastered, modeKey, subjectKey) {
   if (!questionList || questionList.length === 0) return;
   clearQuizTimer(); 
   
   const uniqueCount = new Set(questionList.map(q => q.id)).size;
+  const resolvedSubjectKey = subjectKey || (SUBJECT_CONFIG[currentTab] || SUBJECT_CONFIG.seishitsu).key;
   
   session = {
     modeName, loopUntilMastered, initialTotal: uniqueCount,
     modeKey: modeKey || 'retry',
+    subjectKey: resolvedSubjectKey,
     queue: questionList.map(q => ({ ...q, isRevenge: false })),
     firstTryCorrect: 0, seenThisSession: new Set(),
     missedThisSession: new Map(), startTime: Date.now(),
@@ -1525,6 +1802,7 @@ function finishQuiz() {
   const elSec = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
   const rate = session.initialTotal > 0 ? Math.round((session.firstTryCorrect / session.initialTotal) * 100) : 0;
   const missedArr = Array.from(session.missedThisSession.values());
+  const finishedSubjectKey = session.subjectKey;
 
   document.getElementById("res-mode-name").textContent = `${session.modeName} 完了！`;
   document.getElementById("res-score").textContent = `${rate}%`;
@@ -1534,6 +1812,9 @@ function finishQuiz() {
   if (rate === 100) hl.textContent = "🎉 パーフェクト！完璧です！";
   else if (rate >= 60) hl.textContent = "👍 お疲れ様です！";
   else hl.textContent = "🔥 リベンジで定着させよう";
+
+  // 第2層: 分野・正答率に応じた動画おすすめブロックを表示
+  renderResultVideoRecommendation(rate, finishedSubjectKey);
 
   const mBox = document.getElementById("res-missed-box"), rBtn = document.getElementById("btn-retry-missed"), mList = document.getElementById("res-missed-list");
   document.getElementById("res-missed-count").textContent = `${missedArr.length}問`;
@@ -1555,10 +1836,30 @@ function finishQuiz() {
       aDiv.appendChild(strongAns);
       aDiv.appendChild(document.createTextNode(" ／ " + m.explanation));
       item.appendChild(qDiv); item.appendChild(aDiv);
+
+      // 第3層: 問題テーマに対応する動画チャプターリンクを追加（対応なし・空欄は非表示）
+      const themeVideo = getThemeVideoEntry(m);
+      if (themeVideo) {
+        const vWrap = document.createElement("div");
+        vWrap.className = "missed-video-wrap";
+        const vLink = document.createElement("a");
+        vLink.className = "missed-video-link";
+        vLink.href = themeVideo.url;
+        vLink.target = "_blank";
+        vLink.rel = "noopener noreferrer";
+        const timeStr = themeVideo.entry.startSec > 0 ? `（${formatTimeLabel(themeVideo.entry.startSec)}〜）` : "";
+        vLink.textContent = `▶ 動画で解説を見る：${themeVideo.entry.label || themeVideo.themeKey}${timeStr}`;
+        vLink.addEventListener("click", () => {
+          trackVideoLinkClick("wrong_list", themeVideo.themeKey, themeVideo.videoId);
+        });
+        vWrap.appendChild(vLink);
+        item.appendChild(vWrap);
+      }
+
       mList.appendChild(item);
     });
     
-    rBtn.onclick = () => startQuiz("間違えた問題リベンジ", shuffle(missedArr), true, 'retry');
+    rBtn.onclick = () => startQuiz("間違えた問題リベンジ", shuffle(missedArr), true, 'retry', finishedSubjectKey);
   }
   
   trackGA4('study_complete', { study_mode: session.modeKey });
