@@ -415,6 +415,20 @@
     transition: transform 0.1s; line-height: 1.4;
   }
   .res-video-link:active { transform: scale(0.98); }
+
+  /* noteマガジン導線: 結果画面のテキストパック案内（控えめな表示） */
+  .res-note-box {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .res-note-heading { font-size: 13.5px; font-weight: 900; color: #fff; margin: 0; line-height: 1.5; }
+  .res-note-desc { font-size: 12px; color: rgba(255,255,255,0.82); line-height: 1.55; font-weight: 600; margin: 0; }
+  .res-note-link {
+    display: block; text-align: center; text-decoration: none;
+    background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.45);
+    font-size: 13px; font-weight: 900; padding: 11px 14px; border-radius: 12px; line-height: 1.4;
+  }
+  .res-note-link:active { transform: scale(0.98); }
   
   .res-missed-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; flex: 1; }
   .res-missed-title { font-size: 14px; font-weight: 800; color: var(--c-yellow); margin: 0 0 12px 0; display: flex; justify-content: space-between; }
@@ -688,6 +702,13 @@
       <div class="missed-list" id="res-missed-list"></div>
     </div>
     
+    <!-- noteマガジン導線: テキストパックの案内（案2文面） -->
+    <section class="res-note-box" aria-label="テキストパックのご案内">
+      <h3 class="res-note-heading">動画や○×だけでは整理しきれない単元があるときに</h3>
+      <p class="res-note-desc">「10日で合格」シリーズのテキスト全21記事をまとめました。自分のペースでじっくり読み返したい方向けに、noteで買い切り（1,480円）で用意しています。</p>
+      <a href="https://note.com/kikenbutsu/m/m693a8508861c" id="res-note-link" class="res-note-link" target="_blank" rel="noopener noreferrer">テキストパックの詳細を見る &rarr;</a>
+    </section>
+
     <div style="margin-top:24px;">
       <button class="res-btn-primary" id="btn-retry-missed">🔥 間違えた問題だけ今すぐ解き直す</button>
       <button class="res-btn-secondary" id="btn-back-home">🏠 ホーム画面へ戻る</button>
@@ -929,6 +950,16 @@ function formatTimeLabel(sec) {
   const r = s % 60;
   return `${m}:${String(r).padStart(2, "0")}`;
 }
+
+// noteマガジン導線のクリック計測
+(function () {
+  const noteLink = document.getElementById("res-note-link");
+  if (noteLink) {
+    noteLink.addEventListener("click", () => {
+      trackGA4("click_note_link", { from_screen: "result" });
+    });
+  }
+})();
 
 function trackVideoLinkClick(fromScreen, topic, videoId) {
   trackGA4("click_video_link", {
