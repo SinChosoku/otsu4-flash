@@ -530,14 +530,14 @@
         
         <div class="mode-grid">
           <!-- 各モードがクリック可能かつ、内部にボタン風のUIを持つ -->
-          <button class="mode-btn normal-mode" id="start-normal" data-mode="normal">
-            <div class="mode-title"><span>📖 全問出題 (通常モード)</span><span class="pill-count" id="normal-count">0問</span></div>
-            <div class="mode-desc">全問題を順番に出題。間違えてもループしません。</div>
-            <div class="mode-action-btn">このモードで問題を始める &rarr;</div>
-          </button>
           <button class="mode-btn primary-mode" id="start-quick10" data-mode="quick10">
             <div class="mode-title"><span>⚡ サクッとテスト</span><span class="pill-count" id="quick-count">10問</span></div>
             <div class="mode-desc">ランダムに出題。隙間時間の腕試しに最適です。</div>
+            <div class="mode-action-btn">このモードで問題を始める &rarr;</div>
+          </button>
+          <button class="mode-btn normal-mode" id="start-normal" data-mode="normal">
+            <div class="mode-title"><span>📖 全問出題 (通常モード)</span><span class="pill-count" id="normal-count">0問</span></div>
+            <div class="mode-desc">全問題を順番に出題。間違えてもループしません。</div>
             <div class="mode-action-btn">このモードで問題を始める &rarr;</div>
           </button>
           <button class="mode-btn hell-mode" id="start-endless" data-mode="endless">
