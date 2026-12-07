@@ -416,6 +416,17 @@
   }
   .res-video-link:active { transform: scale(0.98); }
 
+  /* 弱点診断: スコア直下の診断バンド */
+  .res-diagnosis-box {
+    background: rgba(255,216,61,0.12); border: 1px solid rgba(255,216,61,0.55);
+    border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .res-diagnosis-badge {
+    align-self: flex-start; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+    background: var(--c-yellow); color: var(--c-navy); letter-spacing: 0.3px;
+  }
+  .res-diagnosis-text { font-size: 13.5px; font-weight: 700; color: #fff; line-height: 1.6; margin: 0; }
+
   /* noteマガジン導線: 結果画面のテキストパック案内（控えめな表示） */
   .res-note-box {
     background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.16);
@@ -687,6 +698,12 @@
       <div class="result-sub" id="res-detail">一発正解: 8 / 10問（タイム: 32秒）</div>
     </div>
 
+    <!-- 弱点診断バンド（サクッとテスト・弱点が集中したときだけ表示） -->
+    <section class="res-diagnosis-box hidden" id="res-diagnosis-box" aria-label="弱点診断">
+      <span class="res-diagnosis-badge">弱点診断</span>
+      <p class="res-diagnosis-text" id="res-diagnosis-text"></p>
+    </section>
+
     <!-- 第2層: 結果画面の「動画で復習する」ブロック -->
     <section class="res-video-box hidden" id="res-video-box" aria-label="動画で復習する">
       <div class="res-video-header">
@@ -704,8 +721,8 @@
     
     <!-- noteマガジン導線: テキストパックの案内（案2文面） -->
     <section class="res-note-box" aria-label="テキストパックのご案内">
-      <h3 class="res-note-heading">動画や○×だけでは整理しきれない単元があるときに</h3>
-      <p class="res-note-desc">「10日で合格」シリーズのテキスト全21記事をまとめました。自分のペースでじっくり読み返したい方向けに、noteで用意しています。</p>
+      <h3 class="res-note-heading" id="res-note-heading">動画や○×だけでは整理しきれない単元があるときに</h3>
+      <p class="res-note-desc" id="res-note-desc">「10日で合格」シリーズのテキスト全21記事をまとめました。自分のペースでじっくり読み返したい方向けに、noteで用意しています。</p>
       <a href="https://note.com/kikenbutsu/m/m693a8508861c" id="res-note-link" class="res-note-link" target="_blank" rel="noopener noreferrer">テキストパックの詳細を見る &rarr;</a>
     </section>
 
@@ -956,17 +973,24 @@ function formatTimeLabel(sec) {
   const noteLink = document.getElementById("res-note-link");
   if (noteLink) {
     noteLink.addEventListener("click", () => {
-      trackGA4("click_note_link", { from_screen: "result" });
+      const params = { from_screen: "result" };
+      if (activeDiagnosis) {
+        params.cluster = activeDiagnosis.clusterName;
+        params.theme = activeDiagnosis.topTheme;
+      }
+      trackGA4("click_note_link", params);
     });
   }
 })();
 
-function trackVideoLinkClick(fromScreen, topic, videoId) {
-  trackGA4("click_video_link", {
+function trackVideoLinkClick(fromScreen, topic, videoId, cluster) {
+  const params = {
     from_screen: fromScreen,
     topic: topic || "",
     video_id: videoId || ""
-  });
+  };
+  if (cluster) params.cluster = cluster;
+  trackGA4("click_video_link", params);
 }
 
 // 第1層: ホーム画面下部の常設リンク
@@ -1057,6 +1081,152 @@ function renderResultVideoRecommendation(rate, subjectKey) {
   const vid = (chosenEntry.videoId || "").trim();
   linkEl.onclick = () => trackVideoLinkClick("result", chosenTopic, vid);
   box.classList.remove("hidden");
+}
+
+// ==========================================
+// 弱点診断: テーマの偏りから弱点クラスタを1つ診断する
+// 設計: projects/app-return-flow/diagnosis-design-v1.md（2026-12-06確定）
+// 表示条件: サクッとテスト(quick10) かつ 正答率70%未満 かつ 最多ユニットの間違い3問以上 かつ 2位より多い
+// 石油類はクラスタでまとめず、テーマ単位で診断する
+// ==========================================
+let activeDiagnosis = null;
+
+const DIAGNOSIS_CLUSTERS = [
+  { name: "消火", themes: ["危険物の消火方法", "燃焼の三要素と消火の方法", "消火設備・警報設備・避難設備"], note: "https://note.com/kikenbutsu/n/ne7a743f72ae0" },
+  { name: "指定数量", themes: ["指定数量"], note: "https://note.com/kikenbutsu/n/n2a9dd0da4a46" },
+  { name: "危険物の分類", themes: ["消防法上の危険物と分類", "第1類・第2類・第3類危険物", "第5類・第6類危険物", "第4類危険物：引火性液体（総論）"], note: "https://note.com/kikenbutsu/n/nf0b615304752" },
+  { name: "施設の設置と基準", themes: ["製造所等の設置・変更許可と完成検査", "危険物施設の位置・構造・設備の基準", "危険物施設の区分"], note: "https://note.com/kikenbutsu/n/n6863ee2214e1" },
+  { name: "保安と点検", themes: ["危険物施設の保安監督と予防規程", "危険物施設の維持管理と定期点検"], note: "https://note.com/kikenbutsu/n/n05d59f1b423c" },
+  { name: "貯蔵・取扱いと移送", themes: ["貯蔵・取扱いの技術上の基準", "危険物の移送と運搬", "危険物の貯蔵方法と取扱い上の注意", "危険物の漏洩・流出時の対応"], note: "https://note.com/kikenbutsu/n/n94d97ca2fbb0" },
+  { name: "資格と標識", themes: ["危険物取扱者の種類と資格", "危険物の表示と標識"], note: "https://note.com/kikenbutsu/n/ndcfe6cf63864" },
+  { name: "物質の基礎", themes: ["物質の三態", "沸点と蒸気圧", "密度と比重", "熱と温度の基礎知識", "圧力とその単位", "液体の性質と粘度", "固体の性質と結晶構造", "気体の性質と法則"], note: "https://note.com/kikenbutsu/n/n8b16e6eaa92b" },
+  { name: "物質の構成と反応", themes: ["物質の構成・純物質と混合物・化学式", "物理変化と化学変化", "酸化と還元", "酸・塩基と中和反応", "溶液と濃度"], note: "https://note.com/kikenbutsu/n/n2d1e80464b6d" },
+  { name: "静電気・金属・有機", themes: ["静電気とその防止対策", "金属と腐食", "有機化合物"], note: "https://note.com/kikenbutsu/n/nf3cfbaa08f95" },
+  { name: "燃焼と引火", themes: ["引火点と発火点", "燃焼範囲と爆発限界"], note: "https://note.com/kikenbutsu/n/nf8707fe8da41" },
+  { name: "性質の総論", themes: ["危険物の分類と性状", "危険物の性質総まとめ"], note: "https://note.com/kikenbutsu/n/nf0b615304752" }
+];
+
+// 石油類はテーマ単位で診断（テーマ→note記事）
+const DIAGNOSIS_PETROLEUM = {
+  "第4類：特殊引火物": "https://note.com/kikenbutsu/n/nf3cfbaa08f95",
+  "第4類：第1石油類": "https://note.com/kikenbutsu/n/nf3cfbaa08f95",
+  "第4類：アルコール類": "https://note.com/kikenbutsu/n/na2428ce51e43",
+  "第4類：第2石油類": "https://note.com/kikenbutsu/n/ne7a743f72ae0",
+  "第4類：第3石油類": "https://note.com/kikenbutsu/n/n2d1e80464b6d",
+  "第4類：第4石油類": "https://note.com/kikenbutsu/n/nf8707fe8da41",
+  "第4類：動植物油類": "https://note.com/kikenbutsu/n/nf28bfa7e5396"
+};
+
+function computeDiagnosis(missedThemeNames) {
+  const units = new Map();
+  const addTo = (key, clusterName, theme, note) => {
+    if (!units.has(key)) units.set(key, { clusterName, note, count: 0, themeCounts: new Map() });
+    const u = units.get(key);
+    u.count += 1;
+    u.themeCounts.set(theme, (u.themeCounts.get(theme) || 0) + 1);
+  };
+  for (const theme of missedThemeNames) {
+    if (!theme) continue;
+    if (Object.prototype.hasOwnProperty.call(DIAGNOSIS_PETROLEUM, theme)) {
+      addTo("石油類:" + theme, "石油類", theme, DIAGNOSIS_PETROLEUM[theme]);
+      continue;
+    }
+    const cluster = DIAGNOSIS_CLUSTERS.find(c => c.themes.includes(theme));
+    if (cluster) addTo(cluster.name, cluster.name, theme, cluster.note);
+  }
+  let top = null;
+  let secondCount = 0;
+  for (const u of units.values()) {
+    if (!top || u.count > top.count) {
+      if (top) secondCount = Math.max(secondCount, top.count);
+      top = u;
+    } else {
+      secondCount = Math.max(secondCount, u.count);
+    }
+  }
+  if (!top || top.count < 3 || top.count <= secondCount) return null;
+  let topTheme = "";
+  let topThemeCount = 0;
+  for (const [t, c] of top.themeCounts) {
+    if (c > topThemeCount) { topTheme = t; topThemeCount = c; }
+  }
+  const shortTheme = topTheme.replace(/^第4類：/, "");
+  let displayName;
+  let suggestName;
+  if (top.clusterName === "石油類") {
+    displayName = `石油類（${shortTheme}）`;
+    suggestName = shortTheme;
+  } else if (topTheme && topTheme !== top.clusterName && top.themeCounts.size > 1) {
+    displayName = `${top.clusterName}（${topTheme}）`;
+    suggestName = top.clusterName;
+  } else {
+    displayName = top.clusterName;
+    suggestName = top.clusterName;
+  }
+  return { clusterName: top.clusterName, displayName, suggestName, topTheme, count: top.count, noteUrl: top.note };
+}
+
+const NOTE_BLOCK_DEFAULTS = {
+  heading: "動画や○×だけでは整理しきれない単元があるときに",
+  desc: "「10日で合格」シリーズのテキスト全21記事をまとめました。自分のペースでじっくり読み返したい方向けに、noteで用意しています。",
+  href: "https://note.com/kikenbutsu/m/m693a8508861c",
+  linkText: "テキストパックの詳細を見る →"
+};
+
+function applyDiagnosis(diag) {
+  const band = document.getElementById("res-diagnosis-box");
+  const bandText = document.getElementById("res-diagnosis-text");
+  const noteHeading = document.getElementById("res-note-heading");
+  const noteDesc = document.getElementById("res-note-desc");
+  const noteLink = document.getElementById("res-note-link");
+  activeDiagnosis = diag || null;
+
+  if (!diag) {
+    if (band) band.classList.add("hidden");
+    if (noteHeading) noteHeading.textContent = NOTE_BLOCK_DEFAULTS.heading;
+    if (noteDesc) noteDesc.textContent = NOTE_BLOCK_DEFAULTS.desc;
+    if (noteLink) {
+      noteLink.href = NOTE_BLOCK_DEFAULTS.href;
+      noteLink.textContent = NOTE_BLOCK_DEFAULTS.linkText;
+    }
+    return;
+  }
+
+  if (band && bandText) {
+    bandText.textContent = `今回は【${diag.displayName}】で${diag.count}問の間違いがありました。${diag.suggestName}の復習をしてみませんか？`;
+    band.classList.remove("hidden");
+  }
+  trackGA4("show_diagnosis", { cluster: diag.clusterName, theme: diag.topTheme, wrong_count: diag.count });
+
+  // 動画ブロックを診断テーマのチャプターへ差し替え（チャプターがある場合のみ）
+  const box = document.getElementById("res-video-box");
+  const badge = document.getElementById("res-video-badge");
+  const desc = document.getElementById("res-video-desc");
+  const linkEl = document.getElementById("res-video-link");
+  if (box && badge && desc && linkEl && VIDEO_LINKS && VIDEO_LINKS.themes) {
+    const entry = VIDEO_LINKS.themes[diag.topTheme];
+    const url = buildYouTubeUrl(entry);
+    if (url) {
+      badge.textContent = "弱点の復習";
+      badge.classList.remove("next-step");
+      desc.textContent = entry.startSec > 0
+        ? `「${diag.topTheme}」の解説は、動画の ${formatTimeLabel(entry.startSec)}〜 から見られます。`
+        : `「${diag.topTheme}」の解説動画です。`;
+      linkEl.textContent = `▶ ${entry.label || diag.topTheme} を見る →`;
+      linkEl.href = url;
+      const vid = (entry.videoId || "").trim();
+      linkEl.onclick = () => trackVideoLinkClick("result", diag.topTheme, vid, diag.clusterName);
+      box.classList.remove("hidden");
+    }
+  }
+
+  // noteブロックを診断クラスタの記事へ差し替え
+  if (noteHeading) noteHeading.textContent = `「${diag.suggestName}」をテキストで読み返す`;
+  if (noteDesc) noteDesc.textContent = "「10日で合格」シリーズの該当記事です。動画とあわせて確認すると、整理しやすくなります。";
+  if (noteLink) {
+    noteLink.href = diag.noteUrl;
+    noteLink.textContent = "この単元の記事を読む →";
+  }
 }
 
 // 第3層: 問題 → テーマキー解決 → 動画チャプター取得
@@ -1851,6 +2021,12 @@ function finishQuiz() {
 
   // 第2層: 分野・正答率に応じた動画おすすめブロックを表示
   renderResultVideoRecommendation(rate, finishedSubjectKey);
+
+  // 弱点診断: サクッとテストで正答率70%未満のときだけ判定し、診断があれば表示を差し替える
+  const diagnosis = (session.modeKey === "quick10" && rate < 70)
+    ? computeDiagnosis(missedArr.map(q => resolveQuestionTheme(q)).filter(t => t))
+    : null;
+  applyDiagnosis(diagnosis);
 
   const mBox = document.getElementById("res-missed-box"), rBtn = document.getElementById("btn-retry-missed"), mList = document.getElementById("res-missed-list");
   document.getElementById("res-missed-count").textContent = `${missedArr.length}問`;
