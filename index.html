@@ -1834,6 +1834,7 @@ document.querySelectorAll('.subject-tab').forEach(btn => {
     const target = e.currentTarget.getAttribute('data-tab');
     if (!SUBJECT_CONFIG[target]) return;
     currentTab = target;
+    trackGA4('subject_tab_select', { subject: SUBJECT_CONFIG[target].key });
     document.querySelectorAll('.subject-tab').forEach(b => b.classList.remove('active'));
     e.currentTarget.classList.add('active');
     renderHome();
@@ -1869,7 +1870,7 @@ function startQuiz(modeName, questionList, loopUntilMastered, modeKey, subjectKe
   document.getElementById("quiz-mode-label").textContent = modeName;
   showView("quiz");
   
-  trackGA4('study_start', { study_mode: session.modeKey });
+  trackGA4('study_start', { study_mode: session.modeKey, subject: session.subjectKey });
   
   renderCurrentCard();
 }
@@ -2074,7 +2075,7 @@ function finishQuiz() {
     rBtn.onclick = () => startQuiz("間違えた問題リベンジ", shuffle(missedArr), true, 'retry', finishedSubjectKey);
   }
   
-  trackGA4('study_complete', { study_mode: session.modeKey });
+  trackGA4('study_complete', { study_mode: session.modeKey, subject: session.subjectKey });
   
   session = null;
   showView("result");
