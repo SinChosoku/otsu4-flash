@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sinchosoku.github.io/otsu4-flash/sitemap.xml
+
+
